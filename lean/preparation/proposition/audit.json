@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least vertex is 1. The point 0 lies outside P and all positive iterates stay in P, so extending the maps to ℕ introduces no orbit from a permitted start through 0.",
+      "clause": "positive-universe",
+      "conclusion": "The question applies to each positive subset A and the conclusion selects a positive starting vertex for its chain tail.",
+      "definitions": "P is the predicate 0 < x on Lean naturals, representing the paper's N = {1, 2, 3, …}.",
+      "dependencies": "The domain is specified in §1.1 on p. 1 and used by Definition 1.1 on p. 2. The Lean representation uses Set ℕ and strict order on ℕ.",
+      "hypotheses": "The target requires A ⊆ P. The inner S ⊆ P premise gives the same universe to every superset considered in force-divergence.",
+      "nonvacuity": "The set P itself satisfies A ⊆ P by reflexivity and is a valid input to the implication.",
+      "quantifiers": "The outer binder ranges over every A, with the subset hypothesis ranging over each natural number belonging to A.",
+      "scope_and_credit": "Vasilyev fixes the universe of positive integers in §1.1. The formalization uses natural-number predicates to preserve that universe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On even inputs the two ceilings reduce to exact halves of 3x and x. On odd inputs they take the next integer, with U(1) = 2 and D(1) = 1.",
+      "clause": "ceiling-maps",
+      "conclusion": "T selects U at each member of S and D elsewhere, and restriction to P gives precisely the positive self-map T_S of Definition 1.1.",
+      "definitions": "For any natural m, (m + 1) div 2 equals ceil(m/2), by considering the two parities. Apply this identity to m = 3x and m = x, and use membership in S to select the branch.",
+      "dependencies": "Definition 1.1 and its parity formulas account for both steps. Lean uses natural division and classical decidability of membership in an arbitrary set.",
+      "hypotheses": "The current state is positive and S is a subset of P in the orbit clauses. Both step functions return positive values on positive inputs, so this condition persists at every iterate.",
+      "nonvacuity": "S = P uses the up branch at every positive x, and the empty S uses the down branch at every positive x.",
+      "quantifiers": "For each allowed S, the same deterministic rule chooses one of two step functions at every positive state x.",
+      "scope_and_credit": "Vasilyev defines both rounded maps and the branch rule in Definition 1.1. The same defining expressions appear in the fixed TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers include both S = A and S = P. They also allow infinite sets and arbitrary choices of up steps throughout P outside A.",
+      "clause": "all-supersets",
+      "conclusion": "For every allowed S there is a positive x whose T_S iterates avoid periodicPts at every natural time.",
+      "definitions": "Section 2.3 defines force-divergence by unboundedness of every T_S for S containing A. Section 1.1 defines unboundedness by the existence of an orbit that never becomes periodic.",
+      "dependencies": "Section 2.3 supplies the universal premise and §1.1 supplies the single-orbit condition in each map. Lean implements the latter with Function.periodicPts.",
+      "hypotheses": "The implications S ⊆ P and A ⊆ S impose the two inclusive restrictions on S. The witness x also belongs to P.",
+      "nonvacuity": "Choosing S = A witnesses the availability of a superset. When A = P the sole permitted S is P, and the up orbit of 1 diverges by strict increase.",
+      "quantifiers": "For fixed A the universal quantifier over S precedes the existential quantifier over x. Each allowed S can have its own divergent start.",
+      "scope_and_credit": "Vasilyev's §2.3 definition governs the hypothesis of Question 7.7. The fixed refutation uses the same hypothesis and in fact supplies divergence from every positive start for its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index t can be zero so starts on a cycle count as eventually periodic. A fixed point has period one, and a time difference of zero cannot witness a repeat.",
+      "clause": "eventual-periodicity",
+      "conclusion": "Avoiding periodic points at every time is equivalent to having pairwise distinct orbit values. On the positive integers only finitely many values lie below any bound, so such an orbit tends to infinity.",
+      "definitions": "Mathlib periodicPts consists of points fixed by a positive iterate of the map. At T_S^t(x), the iteration law writes this as T_S^{t+p}(x) = T_S^t(x).",
+      "dependencies": "The eventual-periodicity dichotomy is stated in §1.1 on p. 2. The formal equivalence uses membership in Function.periodicPts and addition of iterate lengths.",
+      "hypotheses": "The orbit begins at a positive point and follows the same self-map at every time. Consequently any repeated value forces all later iterates to repeat with that positive period.",
+      "nonvacuity": "Under D the orbit of 1 is a fixed point and satisfies the cycle criterion. Under U the orbit of 1 is strictly increasing and fails that criterion at every time.",
+      "quantifiers": "Eventual periodicity means there exist a time t in ℕ and a period p greater than zero. Negating this condition rules out such a pair anywhere along the selected orbit.",
+      "scope_and_credit": "The frozen predicate encodes Vasilyev's positive-integer orbit definition of divergence from §1.1 with the standard Mathlib periodic-point predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the iterate equals y, so the starting vertex itself must belong to A. Each further vertex is strictly larger than the previous one.",
+      "clause": "whole-chain-tail",
+      "conclusion": "Every element of the entire all-up orbit from y lies in A. Proposition 3.3(a) characterizes this condition by a strictly increasing T_A orbit.",
+      "definitions": "Section 3.2 calls the set of all forward U iterates from a vertex the tail of its chain. ContainsTail directly applies the same membership test at each k.",
+      "dependencies": "The tail definition is in §3.2 on p. 10, with the orbit characterization in Proposition 3.3(a) on p. 11. Lean uses natural function iteration of U.",
+      "hypotheses": "The vertex y is positive and U preserves positivity. Section 3.2 allows any vertex of the unique chain through it as the start of a tail.",
+      "nonvacuity": "The choice A = P and y = 1 supplies a whole tail by positivity. A finite A cannot contain a full tail since positive U iterates all differ.",
+      "quantifiers": "The conclusion chooses one positive y for A, and all natural indices k of the up iteration from that y must satisfy the membership condition.",
+      "scope_and_credit": "The tail and its characterization are Vasilyev's. The later TrureTuring witness meets the negation of containment by omitting an iterate of each positive y.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty A fails force-divergence since S can be empty and every orbit of D reaches 1. The case A = P satisfies both the antecedent and the consequent.",
+      "clause": "question-direction",
+      "conclusion": "The target asks whether force-divergence implies containing a chain tail, exactly as in Question 7.7. A disproof establishes a positive subset satisfying the antecedent and failing the consequent.",
+      "definitions": "The antecedent is ForceDivergent A for the rounded maps. The consequent is ContainsTail A for the forward iterates of U from a positive vertex.",
+      "dependencies": "Question 7.7 on p. 33 uses §§1.1, 2.3 and 3.2. The separate candidate solution imports the fixed theorem result, whose negated claim has the same defining bodies as the target.",
+      "hypotheses": "Each A is a subset of P and meets the full force-divergence condition in §2.3. Equality of the two sets in a subset premise is permitted.",
+      "nonvacuity": "The antecedent holds for P and also for the infinite spaced-omission witness in the pinned theorem. The latter has no tail, so it refutes the full universal implication.",
+      "quantifiers": "The proposition is universal over A, with the universal S and existential start x in its antecedent. The consequent chooses y and then quantifies over every k.",
+      "scope_and_credit": "Vasilyev poses the implication in Question 7.7 and gives the converse in §2.3. The pinned TrureTuring declaration provides the refutation of the asked direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd465c76ab2e14b201a8c34ce71cda53ba006c6c43e72153274cd11716b207e0",
+  "repository": "lean4human/L4H-20261209-091735-BB0A-VasilyevForceDivergenceQuestion77",
+  "reviewer_operation": "site-review-hDhzm2bqMkrR8EW0JDnQs2H-rDRUg0DjiGHzXnfw1mU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 7.7 on p. 33 asks the implication from force-divergence to containment of a chain tail for every A. Definition 1.1 on p. 2 fixes the positive domain and ceiling steps, and the same page defines unboundedness through an orbit that is never eventually periodic. Section 2.3 on p. 8 requires this unboundedness for every admissible superset. Section 3.2 on pp. 10–11 gives the full tail beginning at the chosen vertex, with Proposition 3.3(a) identifying it with a strictly increasing orbit. The frozen manuscript and Lean clauses account for the whole domain, both maps and their branch selection, the order of quantifiers, the cycle criterion, the full tail and the stated direction. The source leaves this direction open. The separate TrureTuring disproof supplies a set with the full antecedent and the negated consequent.",
+  "source_digest": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6",
+  "target_id": "proposition"
+}

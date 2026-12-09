@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every force-divergent set $A\\subseteq P=\\{1,2,\\ldots\\}$",
+      "id": "positive-universe",
+      "lean_fragment": "def VasilyevForceDivergence.P : Set ℕ := {x | 0 < x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in P$, let $U(x)=\\lceil 3x/2\\rceil$ and $D(x)=\\lceil x/2\\rceil$. Given any $S\\subseteq P$, define the map $T_S\\colon P\\to P$ by\n$$\nT_S(x)=\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}\n$$",
+      "id": "ceiling-maps",
+      "lean_fragment": "def VasilyevForceDivergence.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step is the ceiling of half the input. -/\ndef VasilyevForceDivergence.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- The map goes up at a member of `S` and goes down elsewhere. -/\nnoncomputable def VasilyevForceDivergence.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevForceDivergence.U x else VasilyevForceDivergence.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if for every $S$ with $A\\subseteq S\\subseteq P$ there is a positive starting point whose $T_S$ orbit never enters a cycle",
+      "id": "all-supersets",
+      "lean_fragment": "def VasilyevForceDivergence.ForceDivergent (A : Set ℕ) : Prop :=\n  ∀ S : Set ℕ, S ⊆ VasilyevForceDivergence.P → A ⊆ S →\n    ∃ x : ℕ, x ∈ VasilyevForceDivergence.P ∧\n      ¬ ∃ t : ℕ, (VasilyevForceDivergence.T S)^[t] x ∈\n        Function.periodicPts (VasilyevForceDivergence.T S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An orbit from $x$ enters a cycle exactly when $T_S^{t+p}(x)=T_S^t(x)$ for some integers $t\\ge 0$ and $p\\ge 1$.",
+      "id": "eventual-periodicity",
+      "lean_fragment": "¬ ∃ t : ℕ, (VasilyevForceDivergence.T S)^[t] x ∈\n        Function.periodicPts (VasilyevForceDivergence.T S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chain tail starting at $y$ is $\\{U^k(y):k\\ge 0\\}$ and includes $y=U^0(y)$.",
+      "id": "whole-chain-tail",
+      "lean_fragment": "def VasilyevForceDivergence.ContainsTail (A : Set ℕ) : Prop :=\n  ∃ y : ℕ, y ∈ VasilyevForceDivergence.P ∧\n    ∀ k : ℕ, VasilyevForceDivergence.U^[k] y ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every force-divergent set $A\\subseteq P=\\{1,2,\\ldots\\}$ contain a tail of a chain? That is, if for every $S$ with $A\\subseteq S\\subseteq P$ there is a positive starting point whose $T_S$ orbit never enters a cycle, must there exist $y\\in P$ such that $U^k(y)\\in A$ for every integer $k\\ge 0$?",
+      "id": "question-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Set ℕ, A ⊆ VasilyevForceDivergence.P →\n    VasilyevForceDivergence.ForceDivergent A → VasilyevForceDivergence.ContainsTail A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9919cf194dc9af91a208ece802623ee5e205e25",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full implication asked in the paper using the positive integers inside the naturals. The separate candidate disproof imports the pinned counterexample theorem for this exact implication.",
+      "credit": "Oleg Vasilyev posed Question 7.7 in arXiv:2611.20344v2 and established the implication from containing a chain tail to force-divergence in §2.3. The later refutation is the TrureTuring theorem VasilyevForceDivergenceRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "A chain tail gives a divergent orbit that survives every choice of steps outside the set. Question 7.7 asks whether divergence under every such choice requires a whole chain tail.",
+      "statement": "Does every force-divergent set $A\\subseteq P=\\{1,2,\\ldots\\}$ contain a tail of a chain? That is, if for every $S$ with $A\\subseteq S\\subseteq P$ there is a positive starting point whose $T_S$ orbit never enters a cycle, must there exist $y\\in P$ such that $U^k(y)\\in A$ for every integer $k\\ge 0$?",
+      "title": "Vasilyev’s Question 7.7 on chain tails in force-divergent sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标用自然数集合中的正整数表达原题的完整蕴含命题。候选解答引用固定的反例定理，证明此命题的否定。",
+      "credit": "Oleg Vasilyev 在 arXiv:2611.20344v2 提出问题 7.7，并在第 2.3 节给出从包含链尾到强制发散的推论。之后的否证见 TrureTuring 提交 837f9c718ae0607cf45876459311ba4677717d22 的 VasilyevForceDivergenceRefutation.result。",
+      "motivation": "链尾在所有超集中仍沿上升映射迭代，因而给出发散轨道。问题 7.7 问的是，集合外任意选择升降步都存在发散轨道，这是否要求集合包含一条完整链尾。",
+      "statement": "每个强制发散集 $A\\subseteq P=\\{1,2,\\ldots\\}$ 是否都包含一条链的尾部？也就是说，如果对每个满足 $A\\subseteq S\\subseteq P$ 的集合 $S$，都存在一个正整数起点，使其在 $T_S$ 下的轨道永不进入周期，那么是否必有 $y\\in P$，使每个整数 $k\\ge 0$ 都满足 $U^k(y)\\in A$？",
+      "title": "强制发散集是否必含链尾（瓦西里耶夫问题 7.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-091735-BB0A-VasilyevForceDivergenceQuestion77",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded from the state space, and both rounded steps preserve positivity, including D(1) = 1 and U(1) = 2. The extreme supersets S = A and S = P are included, as are time zero and period one.",
+    "correspondence": {
+      "conclusion": "There is a positive y such that all up iterates U^k(y) lie in A, starting at k = 0.",
+      "correspondence": "The frozen target restricts natural-number sets and starts to the paper's positive universe. Both step formulas are ceilings on this universe and preserve positivity. Membership in periodicPts at time t expresses a repeat with a positive period after t steps.",
+      "definitions": "Definition 1.1 gives the positive-integer ceiling maps and the membership rule for T_S. Section 1.1 defines unboundedness, §2.3 defines force-divergence and §3.2 defines the tail from a vertex.",
+      "hypotheses": "A is any subset of the positive integers. For every S between A and the positive integers, some positive start has an orbit under T_S that avoids periodic points at every time.",
+      "reviewer": "site-review-hDhzm2bqMkrR8EW0JDnQs2H-rDRUg0DjiGHzXnfw1mU",
+      "scope": "The affirmative implication is exactly Question 7.7. Section 2.3 establishes the converse by keeping each step of a chain tail in every superset. The refutation uses a later TrureTuring construction.",
+      "source_statement": "Question 7.7 under Families in arXiv:2611.20344v2, §7, printed and PDF p. 33, asks whether every force-divergent set contains a chain tail."
+    },
+    "dependencies": "Paper §§1.1, 2.3, 3.2 and Question 7.7 fix the assertion. Mathlib.Dynamics.PeriodicPts.Defs supplies function iteration and periodic points for the target. The pinned TrureTuring theorem supplies the separate disproof.",
+    "domains": "A and S range over all subsets of the positive integers subject to A ⊆ S. Positive starts x and y are represented inside ℕ. Iteration indices range over all naturals.",
+    "nonvacuity": "The choice S = A is available for every permitted A. Taking A to be all positive integers gives a force-divergent example since its only allowed S uses the strictly increasing map U.",
+    "preparer": "site-publication-c9919cf194dc9af91a208ece802623ee5e205e25",
+    "reviewer": "site-review-hDhzm2bqMkrR8EW0JDnQs2H-rDRUg0DjiGHzXnfw1mU",
+    "source_sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6",
+    "target_digest": "f3aa32ec486c5a43f16bfd5aeccc264d97d44aeb106a5a09ea424660502e6900"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.7 under “Families,” printed and PDF p. 33. See §1.1, Definition 1.1 and eventual periodicity (p. 2), §2.3 for force-divergence (p. 8), and §3.2 for chain tails and Proposition 3.3(a) (pp. 10–11).",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.7, observed in §2.3 that any set containing a chain tail is force-divergent, and characterized strictly increasing orbits in Proposition 3.3(a). TrureTuring (The Omega Institute) refuted the implication asked in Question 7.7 in VasilyevForceDivergenceRefutation.result at the cited commit.",
+    "revision": "c9919cf194dc9af91a208ece802623ee5e205e25",
+    "sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6"
+  },
+  "source_digest": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6",
+  "sources": {
+    "README.md": {
+      "sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.PeriodicPts.Defs\n\nopen scoped Function\n\n/- The definitions follow the Apache-2.0 TrureTuring module\n   D5.S1.Dynamics.Recurrence.VasilyevForceDivergenceRefutation. -/\n\n/-- The positive integers represented as a subset of the natural numbers. -/\ndef VasilyevForceDivergence.P : Set ℕ := {x | 0 < x}\n\n/-- The up step is the ceiling of three halves of the input. -/\ndef VasilyevForceDivergence.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step is the ceiling of half the input. -/\ndef VasilyevForceDivergence.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- The map goes up at a member of `S` and goes down elsewhere. -/\nnoncomputable def VasilyevForceDivergence.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevForceDivergence.U x else VasilyevForceDivergence.D x\n\n/-- Every superset within the positive integers gives at least one divergent orbit. -/\ndef VasilyevForceDivergence.ForceDivergent (A : Set ℕ) : Prop :=\n  ∀ S : Set ℕ, S ⊆ VasilyevForceDivergence.P → A ⊆ S →\n    ∃ x : ℕ, x ∈ VasilyevForceDivergence.P ∧\n      ¬ ∃ t : ℕ, (VasilyevForceDivergence.T S)^[t] x ∈\n        Function.periodicPts (VasilyevForceDivergence.T S)\n\n/-- The set contains a whole up orbit from a positive vertex, including time zero. -/\ndef VasilyevForceDivergence.ContainsTail (A : Set ℕ) : Prop :=\n  ∃ y : ℕ, y ∈ VasilyevForceDivergence.P ∧\n    ∀ k : ℕ, VasilyevForceDivergence.U^[k] y ∈ A\n\n/-- The proposition asked in Question 7.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : Set ℕ, A ⊆ VasilyevForceDivergence.P →\n    VasilyevForceDivergence.ForceDivergent A → VasilyevForceDivergence.ContainsTail A\n",
+    "state": "preparing",
+    "target_digest": "f3aa32ec486c5a43f16bfd5aeccc264d97d44aeb106a5a09ea424660502e6900"
+  },
+  "target_id": "proposition"
+}
