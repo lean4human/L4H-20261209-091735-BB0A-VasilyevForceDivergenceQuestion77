@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-091735-BB0A-VasilyevForceDivergenceQuestion77",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every force-divergent set $A\\subseteq P=\\{1,2,\\ldots\\}$ contain a tail of a chain? That is, if for every $S$ with $A\\subseteq S\\subseteq P$ there is a positive starting point whose $T_S$ orbit never enters a cycle, must there exist $y\\in P$ such that $U^k(y)\\in A$ for every integer $k\\ge 0$?",
+          "title": "Vasilyev’s Question 7.7 on chain tails in force-divergent sets",
+          "value": "A chain tail forces divergence in every superset because each map retains all its up steps. The question asks whether this condition is necessary for divergence to persist under every choice of steps outside the set."
+        },
+        "zh": {
+          "statement": "每个强制发散集 $A\\subseteq P=\\{1,2,\\ldots\\}$ 是否都包含一条链的尾部？也就是说，如果对每个满足 $A\\subseteq S\\subseteq P$ 的集合 $S$，都存在一个正整数起点，使其在 $T_S$ 下的轨道永不进入周期，那么是否必有 $y\\in P$，使每个整数 $k\\ge 0$ 都满足 $U^k(y)\\in A$？",
+          "title": "强制发散集是否必含链尾（瓦西里耶夫问题 7.7）",
+          "value": "若集合包含链尾，则每个超集所对应的映射都保留链尾上的全部上升步，因而都有发散轨道。本题考察这种条件是否也是集合外的步进方向无论怎样选择都能保证发散的必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.7 under “Families,” printed and PDF p. 33. See §1.1, Definition 1.1 and eventual periodicity (p. 2), §2.3 for force-divergence (p. 8), and §3.2 for chain tails and Proposition 3.3(a) (pp. 10–11).",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.7, observed in §2.3 that any set containing a chain tail is force-divergent, and characterized strictly increasing orbits in Proposition 3.3(a). TrureTuring (The Omega Institute) refuted the implication asked in Question 7.7 in VasilyevForceDivergenceRefutation.result at the cited commit.",
+        "revision": "c9919cf194dc9af91a208ece802623ee5e205e25",
+        "sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6"
+      },
+      "state": "preparing",
+      "target_digest": "f3aa32ec486c5a43f16bfd5aeccc264d97d44aeb106a5a09ea424660502e6900"
+    }
+  }
 }
