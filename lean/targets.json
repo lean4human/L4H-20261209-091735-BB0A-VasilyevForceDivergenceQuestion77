@@ -24,6 +24,30 @@
           "value": "若集合包含链尾，则每个超集所对应的映射都保留链尾上的全部上升步，因而都有发散轨道。本题考察这种条件是否也是集合外的步进方向无论怎样选择都能保证发散的必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded from the state space, and both rounded steps preserve positivity, including D(1) = 1 and U(1) = 2. The extreme supersets S = A and S = P are included, as are time zero and period one.",
+        "correspondence": {
+          "conclusion": "There is a positive y such that all up iterates U^k(y) lie in A, starting at k = 0.",
+          "correspondence": "The frozen target restricts natural-number sets and starts to the paper's positive universe. Both step formulas are ceilings on this universe and preserve positivity. Membership in periodicPts at time t expresses a repeat with a positive period after t steps.",
+          "definitions": "Definition 1.1 gives the positive-integer ceiling maps and the membership rule for T_S. Section 1.1 defines unboundedness, §2.3 defines force-divergence and §3.2 defines the tail from a vertex.",
+          "hypotheses": "A is any subset of the positive integers. For every S between A and the positive integers, some positive start has an orbit under T_S that avoids periodic points at every time.",
+          "reviewer": "site-review-hDhzm2bqMkrR8EW0JDnQs2H-rDRUg0DjiGHzXnfw1mU",
+          "scope": "The affirmative implication is exactly Question 7.7. Section 2.3 establishes the converse by keeping each step of a chain tail in every superset. The refutation uses a later TrureTuring construction.",
+          "source_statement": "Question 7.7 under Families in arXiv:2611.20344v2, §7, printed and PDF p. 33, asks whether every force-divergent set contains a chain tail."
+        },
+        "dependencies": "Paper §§1.1, 2.3, 3.2 and Question 7.7 fix the assertion. Mathlib.Dynamics.PeriodicPts.Defs supplies function iteration and periodic points for the target. The pinned TrureTuring theorem supplies the separate disproof.",
+        "domains": "A and S range over all subsets of the positive integers subject to A ⊆ S. Positive starts x and y are represented inside ℕ. Iteration indices range over all naturals.",
+        "evidence": {
+          "audit_sha256": "9b00496e7b05a9379e5e1e73ce3938780d7c1a4ea2393d1dc430421774c5f734",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd465c76ab2e14b201a8c34ce71cda53ba006c6c43e72153274cd11716b207e0"
+        },
+        "nonvacuity": "The choice S = A is available for every permitted A. Taking A to be all positive integers gives a force-divergent example since its only allowed S uses the strictly increasing map U.",
+        "preparer": "site-publication-c9919cf194dc9af91a208ece802623ee5e205e25",
+        "reviewer": "site-review-hDhzm2bqMkrR8EW0JDnQs2H-rDRUg0DjiGHzXnfw1mU",
+        "source_sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6",
+        "target_digest": "f3aa32ec486c5a43f16bfd5aeccc264d97d44aeb106a5a09ea424660502e6900"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "c9919cf194dc9af91a208ece802623ee5e205e25",
         "sha256": "8d7a3a0f4f61c643d6beed679fc0a55d90beb16cafad834864a3a920f71f94d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3aa32ec486c5a43f16bfd5aeccc264d97d44aeb106a5a09ea424660502e6900"
     }
   }
